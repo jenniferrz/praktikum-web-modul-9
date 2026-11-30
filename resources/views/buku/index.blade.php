@@ -9,6 +9,7 @@
     <p>Praktikum Pemrograman Web</p>
 
     <p>Masuk sebagai {{ auth()->user()->name }}</p>
+    <p>Role: {{ auth()->user()->role }}</p>
 
     <form method="POST" action="{{ route('logout') }}">
         @csrf
@@ -19,16 +20,20 @@
         <p>{{ session('status') }}</p>
     @endif
 
-    <p>
-        <a href="{{ route('buku.create') }}">Tambah Buku</a>
-    </p>
+    @if (auth()->user()->can('admin'))
+        <p>
+            <a href="{{ route('buku.create') }}">Tambah Buku</a>
+        </p>
+    @endif
 
     <table border="1" cellpadding="8">
         <tr>
             <th>Kode</th>
             <th>Judul</th>
             <th>Kategori</th>
-            <th>Aksi</th>
+            @if (auth()->user()->can('admin'))
+                <th>Aksi</th>
+            @endif
         </tr>
 
         @foreach ($bukus as $buku)
@@ -36,20 +41,23 @@
                 <td>{{ $buku->kode }}</td>
                 <td>{{ $buku->judul }}</td>
                 <td>{{ $buku->kategori->nama }}</td>
-                <td>
-                    <a href="{{ route('buku.edit', $buku) }}">Edit</a>
 
-                    <form action="{{ route('buku.destroy', $buku) }}"
-                          method="POST"
-                          style="display:inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit"
-                            onclick="return confirm('Yakin ingin menghapus buku ini?')">
-                            Hapus
-                        </button>
-                    </form>
-                </td>
+                @if (auth()->user()->can('admin'))
+                    <td>
+                        <a href="{{ route('buku.edit', $buku) }}">Edit</a>
+
+                        <form action="{{ route('buku.destroy', $buku) }}"
+                              method="POST"
+                              style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                onclick="return confirm('Yakin ingin menghapus buku ini?')">
+                                Hapus
+                            </button>
+                        </form>
+                    </td>
+                @endif
             </tr>
         @endforeach
     </table>
