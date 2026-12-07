@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Katalog Buku - Admin</title>
+</head>
+<body>
+
+    <h2>Rancangan Daftar Buku</h2>
+
+    <p>Masuk sebagai Admin (admin)</p>
+
+    <button type="button">Keluar</button>
+
+    <hr>
+
+    <h3>Pencarian dan Filter Buku</h3>
+
+    <form action="http://127.0.0.1:8000/buku" method="GET">
+        <p>
+            <label for="cari">Cari judul buku:</label>
+            <input
+                type="text"
+                id="cari"
+                name="cari"
+                placeholder="Masukkan judul buku"
+                maxlength="100"
+            >
+        </p>
+
+        <p>
+            <label for="kategori_id">Kategori:</label>
+            <select name="kategori_id" id="kategori_id">
+                <option value="">Semua Kategori</option>
+                <option value="1">Pemrograman</option>
+            </select>
+        </p>
+
+        <button type="submit">Terapkan</button>
+    </form>
+
+    <hr>
+
+    <h3>Daftar Buku</h3>
+
+    <button type="button">Tambah Buku</button>
+
+    <br><br>
+
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Kode</th>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>BK001</td>
+                <td>Dasar Pemrograman</td>
+                <td>Pemrograman</td>
+                <td>
+                    <button type="button">Edit</button>
+                    <button type="button">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>BK002</td>
+                <td>Belajar Laravel</td>
+                <td>Pemrograman</td>
+                <td>
+                    <button type="button">Edit</button>
+                    <button type="button">Hapus</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
