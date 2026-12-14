@@ -16,6 +16,38 @@
         <button type="submit">Keluar</button>
     </form>
 
+    <h2>Pencarian dan Filter Buku</h2>
+
+    <form method="GET" action="{{ route('buku.index') }}">
+        <p>
+            Cari judul:
+            <input
+                type="text"
+                name="cari"
+                value="{{ $cari }}"
+                maxlength="100"
+            >
+        </p>
+
+        <p>
+            Kategori:
+            <select name="kategori_id">
+                <option value="">Semua Kategori</option>
+
+                @foreach ($kategoris as $kategori)
+                    <option
+                        value="{{ $kategori->id }}"
+                        @selected((string) $kategoriId === (string) $kategori->id)
+                    >
+                        {{ $kategori->nama }}
+                    </option>
+                @endforeach
+            </select>
+        </p>
+
+        <button type="submit">Terapkan</button>
+    </form>
+
     @if (session('status'))
         <p>{{ session('status') }}</p>
     @endif
@@ -26,17 +58,20 @@
         </p>
     @endif
 
+    <h2>Daftar Buku</h2>
+
     <table border="1" cellpadding="8">
         <tr>
             <th>Kode</th>
             <th>Judul</th>
             <th>Kategori</th>
+
             @if (auth()->user()->can('admin'))
                 <th>Aksi</th>
             @endif
         </tr>
 
-        @foreach ($bukus as $buku)
+        @forelse ($bukus as $buku)
             <tr>
                 <td>{{ $buku->kode }}</td>
                 <td>{{ $buku->judul }}</td>
@@ -46,24 +81,31 @@
                     <td>
                         <a href="{{ route('buku.edit', $buku) }}">Edit</a>
 
-                        <form action="{{ route('buku.destroy', $buku) }}"
-                              method="POST"
-                              style="display:inline;">
+                        <form
+                            action="{{ route('buku.destroy', $buku) }}"
+                            method="POST"
+                            style="display:inline;"
+                        >
                             @csrf
                             @method('DELETE')
-                            <button type="submit"
-                                onclick="return confirm('Yakin ingin menghapus buku ini?')">
+
+                            <button
+                                type="submit"
+                                onclick="return confirm('Yakin ingin menghapus buku ini?')"
+                            >
                                 Hapus
                             </button>
                         </form>
                     </td>
                 @endif
             </tr>
-        @endforeach
+        @empty
+            <tr>
+                <td colspan="{{ auth()->user()->can('admin') ? 4 : 3 }}">
+                    Buku tidak ditemukan.
+                </td>
+            </tr>
+        @endforelse
     </table>
-
-    @if ($bukus->isEmpty())
-        <p>Belum ada data buku.</p>
-    @endif
 </body>
 </html>
